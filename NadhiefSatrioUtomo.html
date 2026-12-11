@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Modul interaktif Teori Bahasa dan Automata: Context Sensitive Grammar, Context Free Language, dan penerapannya.">
+<title>Modul Teori Bahasa dan Automata</title>
+<style>
+:root{--bg:#f7f8fc;--paper:#fff;--ink:#182033;--muted:#697386;--purple:#6559d9;--purple2:#eeecff;--teal:#12816e;--orange:#df873c;--line:#e7e9f1;--shadow:0 12px 32px rgba(27,34,70,.07)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:900;color:var(--purple);font-size:1.1rem;letter-spacing:-.5px}
+.navlinks{display:flex;gap:7px;flex-wrap:wrap}
+.navlinks a{font-size:.86rem;color:#596277;padding:7px 10px;border-radius:8px}
+.navlinks a:hover,.navlinks a.active{background:var(--purple2);color:var(--purple);font-weight:700}
+.wrap{width:min(1080px,calc(100% - 38px));margin:auto}
+.hero{padding:76px 0 55px;background:radial-gradient(circle at 88% 15%,#e4e0ff 0,transparent 27%),linear-gradient(130deg,#fff,#f3f2ff);border-bottom:1px solid var(--line)}
+.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:1.7px;font-weight:850;color:var(--purple)}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.06;letter-spacing:-2px;margin:12px 0 17px;max-width:800px}
+.hero p{max-width:730px;color:var(--muted);font-size:1.08rem}
+.hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin:23px 0}
+.pill{border:1px solid #dedbff;background:#fff;border-radius:99px;padding:6px 12px;font-size:.84rem;color:#5149ac;font-weight:700}
+.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:10px 15px;background:var(--purple);color:white;font-weight:750;cursor:pointer}
+.button:hover{filter:brightness(.94)}
+.button.light{background:#fff;color:var(--purple);border:1px solid #dedbff}
+main{padding:28px 0 70px}
+section{padding:36px 0;scroll-margin-top:82px}
+.section-head{margin-bottom:21px}
+.section-head small{color:var(--purple);font-weight:850;letter-spacing:1.4px;text-transform:uppercase;font-size:.75rem}
+h2{font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.2;letter-spacing:-.8px;margin:7px 0}
+h3{margin:0 0 9px;font-size:1.13rem}
+p{margin:9px 0}
+.muted{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.formula{font-family:ui-monospace,Consolas,monospace;background:#f1f0ff;color:#443da7;border:1px solid #e2dfff;padding:14px 16px;border-radius:11px;overflow-wrap:anywhere;margin:12px 0}
+.note{border-left:4px solid var(--purple);background:#f0efff;padding:13px 16px;border-radius:0 11px 11px 0;margin-top:16px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:white}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0efff;color:#443da7;font-size:.88rem}
+tr:last-child td{border-bottom:0}
+.tag{font-size:.76rem;background:var(--purple2);color:var(--purple);padding:3px 8px;border-radius:7px;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tab{border:1px solid var(--line);background:white;color:#596277;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:700}
+.tab.selected{background:var(--purple);border-color:var(--purple);color:white}
+.diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:20px;background:#f8f8fd;border:1px solid var(--line);border-radius:13px;margin-top:12px}
+.diagram span{padding:10px 14px;border:1px solid #dcd9ff;border-radius:9px;background:white;font-family:ui-monospace,monospace;font-weight:800}
+.diagram b{color:var(--purple)}
+.interactive{margin-top:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+input,select{font:inherit;border:1px solid #dfe2eb;border-radius:9px;padding:9px 11px;max-width:100%}
+.output{background:#17172c;color:#f5f4ff;padding:16px;border-radius:12px;margin-top:13px;min-height:52px;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.nonterminal{color:#e38b42;font-weight:900}
+.tape{display:flex;gap:5px;overflow:auto;padding:12px 0}
+.cell{min-width:42px;height:44px;display:grid;place-items:center;background:#282743;border:1px solid #777494;border-radius:7px;color:white;font-family:monospace}
+.cell.on{background:#5a50bd;border:2px solid #b7afff}
+.dark{background:#19182e;color:#f6f4ff;border-radius:17px;padding:20px}
+.dark .muted{color:#c4c2d9}
+.dark .button.light{background:#2c2a49;color:white;border-color:#555276}
+.profile{display:grid;grid-template-columns:100px 1fr;gap:18px;align-items:center}
+.avatar{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--purple2);color:var(--purple);font-size:1.8rem;font-weight:900}
+footer{background:#19182e;color:#d6d4e7;text-align:center;padding:28px 15px;font-size:.9rem}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;gap:8px}.navlinks{gap:2px}.navlinks a{font-size:.78rem;padding:6px 7px}.grid2,.grid3{grid-template-columns:1fr}.hero{padding:55px 0 40px}.wrap{width:calc(100% - 28px)}section{padding:27px 0}.profile{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+<a class="logo" href="#beranda">TBA / MODUL</a>
+<div class="navlinks">
+<a href="#csg">CSG</a><a href="#cfl">CFL</a><a href="#pemanfaatan">Pemanfaatan</a><a href="#penulis">Penulis</a>
+</div>
+</nav></header>
+
+<header class="hero" id="beranda"><div class="wrap">
+<div class="kicker">Teori Bahasa dan Automata · Modul Belajar Interaktif</div>
+<h1>Memahami Bahasa Formal &amp; <span style="color:var(--purple)">Automata</span></h1>
+<p>Jelajahi Context Sensitive Grammar, Context Free Language, dan penerapan teori bahasa formal dalam teknologi. Pelajari konsepnya melalui ringkasan, contoh, dan simulasi interaktif.</p>
+<div class="hero-pills"><span class="pill">Grammar Tipe-1</span><span class="pill">Grammar Tipe-2</span><span class="pill">LBA</span><span class="pill">PDA</span><span class="pill">Compiler</span></div>
+<a class="button" href="#csg">Mulai belajar ↓</a>
+</div></header>
+
+<main class="wrap">
+<section id="csg">
+<div class="section-head"><small>Modul 01 · Grammar Tipe-1</small><h2>Context Sensitive Grammar</h2><p class="muted">Tata bahasa yang aturan produksinya bergantung pada konteks simbol di sekitarnya.</p></div>
+<div class="grid2">
+<article class="card"><h3>Apa itu CSG?</h3><p>Context Sensitive Grammar (CSG) adalah tata bahasa formal pada Tipe-1 dalam Hierarki Chomsky. Aturannya tidak boleh membuat string menjadi lebih pendek selama proses derivasi.</p><div class="formula">αAβ → αγβ</div><p class="muted">A adalah nonterminal, α dan β adalah konteks, sedangkan γ merupakan string pengganti yang tidak kosong.</p></article>
+<article class="card"><h3>Ciri-ciri utama</h3><ul><li>Panjang string tidak berkurang: |ruas kiri| ≤ |ruas kanan|.</li><li>Penggantian nonterminal dapat bergantung pada simbol di sekitarnya.</li><li>Dapat menghasilkan bahasa seperti <code>aⁿbⁿcⁿ</code>.</li><li>Mesin pengenal yang setara adalah Linear Bounded Automaton.</li></ul></article>
+</div>
+<div class="note"><strong>Inti konsep:</strong> sebuah simbol tidak selalu dapat diganti di sembarang tempat. Konteks di kiri dan kanan simbol dapat menentukan apakah aturan produksi bisa diterapkan.</div>
+
+<div class="section-head" style="margin-top:30px"><small>Perbandingan</small><h2>CSG dibandingkan grammar lainnya</h2></div>
+<div class="tablebox"><table><thead><tr><th>Jenis</th><th>Bentuk aturan</th><th>Mesin pengenal</th><th>Contoh bahasa</th></tr></thead><tbody>
+<tr><td>Regular (Tipe-3)</td><td>A → aB atau A → a</td><td>Finite Automaton</td><td>a*b*</td></tr>
+<tr><td>Context Free (Tipe-2)</td><td>A → γ</td><td>Pushdown Automaton</td><td>aⁿbⁿ</td></tr>
+<tr><td>Context Sensitive (Tipe-1)</td><td>αAβ → αγβ</td><td>Linear Bounded Automaton</td><td>aⁿbⁿcⁿ</td></tr>
+<tr><td>Unrestricted (Tipe-0)</td><td>α → β</td><td>Mesin Turing</td><td>Recursively enumerable</td></tr>
+</tbody></table></div>
+
+<div class="section-head" style="margin-top:30px"><small>Contoh aturan produksi</small><h2>Derivasi bahasa aⁿbⁿcⁿ</h2><p class="muted">Contoh grammar untuk menghasilkan jumlah a, b, dan c yang sama.</p></div>
+<div class="card">
+<div class="formula">S → aSBC | aBC<br>CB → BC<br>aB → ab<br>bB → bb<br>bC → bc<br>cC → cc</div>
+<div class="controls"><label for="csgN">Pilih nilai n:</label><select id="csgN"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select><button class="button" id="makeCSG">Tampilkan contoh</button></div>
+<div class="output" id="csgResult" aria-live="polite">Untuk n = 2, string akhirnya adalah aabbcc.</div>
+<p class="muted">Contoh akhir memperlihatkan pola: n huruf a diikuti n huruf b dan n huruf c.</p>
+</div>
+
+<div class="section-head" style="margin-top:30px"><small>Automata</small><h2>Linear Bounded Automaton (LBA)</h2></div>
+<div class="grid2">
+<div class="card"><h3>Apa itu LBA?</h3><p>LBA adalah model Mesin Turing dengan ruang kerja yang dibatasi oleh panjang input. Kepala baca/tulis tidak boleh melewati batas kiri dan kanan pita yang disediakan.</p><p>Mesin ini memiliki state, pita, kepala baca/tulis, dan fungsi transisi.</p></div>
+<div class="card"><h3>Mengapa cocok untuk CSG?</h3><p>CSG menghasilkan derivasi yang tidak memendek. LBA menggunakan ruang yang dibatasi sepanjang input untuk memproses string tersebut.</p><div class="formula">Context Sensitive Language ⇔ LBA</div></div>
+</div>
+<div class="dark interactive">
+<h3>Ilustrasi pita LBA</h3><p class="muted">Tekan tombol untuk menggerakkan kepala baca/tulis di dalam batas pita.</p>
+<div class="tape" id="lbaTape"></div>
+<div class="controls"><button class="button" id="lbaNext">Geser kepala →</button><button class="button light" id="lbaReset">Reset</button></div>
+<p class="muted" id="lbaInfo">Kepala berada pada posisi awal. Batas pita tidak dapat dilewati.</p>
+</div>
+</section>
+
+<section id="cfl">
+<div class="section-head"><small>Modul 02 · Grammar Tipe-2</small><h2>Context Free Language</h2><p class="muted">Bahasa yang dapat dihasilkan oleh Context Free Grammar dan dikenali oleh Pushdown Automaton.</p></div>
+<div class="grid2">
+<div class="card"><h3>Pengertian CFL</h3><p>Context Free Language (CFL) adalah bahasa yang dihasilkan oleh Context Free Grammar (CFG). Setiap aturan produksi memiliki satu nonterminal pada ruas kiri.</p><div class="formula">G = (V, Σ, P, S)<br>A → γ</div></div>
+<div class="card"><h3>Karakteristik</h3><ul><li>Ruas kiri aturan hanya satu nonterminal.</li><li>Penggantian tidak bergantung pada simbol di sekitarnya.</li><li>Cocok untuk struktur bersarang.</li><li>Dikenali oleh Pushdown Automaton yang memiliki stack.</li></ul></div>
+</div>
+<div class="section-head" style="margin-top:28px"><small>Contoh grammar</small><h2>Bahasa aⁿbⁿ</h2><p class="muted">Grammar berikut menghasilkan jumlah huruf a dan b yang sama dengan seluruh a berada sebelum b.</p></div>
+<div class="card">
+<div class="formula">S → aSb | ab</div>
+<div class="controls"><label for="cflN">Jumlah pasangan (n):</label><select id="cflN"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select><button class="button" id="makeCFL">Buat derivasi</button></div>
+<div class="output" id="cflResult">S → aSb → aabb</div>
+<p class="muted">Setiap penerapan S → aSb menambahkan satu a di depan dan satu b di belakang. Aturan S → ab menjadi kondisi akhir.</p>
+</div>
+
+<div class="section-head" style="margin-top:30px"><small>Mesin pengenal</small><h2>Pushdown Automaton (PDA)</h2></div>
+<div class="grid2">
+<div class="card"><h3>Apa itu PDA?</h3><p>PDA adalah finite automaton yang dilengkapi stack sebagai memori tambahan. Stack bekerja dengan prinsip LIFO (Last In, First Out).</p><div class="formula">PDA = (Q, Σ, Γ, δ, q₀, Z₀, F)</div></div>
+<div class="card"><h3>Bagaimana cara kerjanya?</h3><ol><li>Membaca simbol input.</li><li>Melihat state dan puncak stack.</li><li>Melakukan push atau pop.</li><li>Menerima input jika syarat penerimaan terpenuhi.</li></ol></div>
+</div>
+<div class="dark interactive">
+<h3>Simulasi PDA untuk aⁿbⁿ</h3><p class="muted">Masukkan string yang hanya berisi huruf a dan b. Setiap a dimasukkan ke stack, lalu setiap b mengeluarkan satu A.</p>
+<div class="controls"><input id="pdaInput" value="aaabbb" maxlength="12" aria-label="Input simulasi PDA"><button class="button" id="pdaReset">Atur ulang</button><button class="button light" id="pdaStep">Langkah berikutnya</button><button class="button light" id="pdaRun">Jalankan semua</button></div>
+<div class="output" id="pdaOutput">Tekan langkah berikutnya untuk memulai.</div>
+<p class="muted" id="pdaStack">Stack: Z</p>
+</div>
+</section>
+
+<section id="pemanfaatan">
+<div class="section-head"><small>Modul 03 · Penerapan</small><h2>Pemanfaatan Teori Bahasa Formal dan Automata</h2><p class="muted">Konsep grammar dan automata digunakan dalam berbagai teknologi, mulai dari compiler hingga validasi teks.</p></div>
+<div class="grid3">
+<div class="card"><h3>Compiler</h3><p class="muted">Memecah kode menjadi token dan memeriksa struktur sintaks program.</p></div>
+<div class="card"><h3>Regular Expression</h3><p class="muted">Mencari pola teks, memvalidasi format, dan mengenali token.</p></div>
+<div class="card"><h3>State Machine</h3><p class="muted">Memodelkan alur sistem, protokol, dan interaksi aplikasi.</p></div>
+<div class="card"><h3>Pemrosesan bahasa</h3><p class="muted">Membantu analisis struktur kalimat dan representasi bahasa.</p></div>
+<div class="card"><h3>Keamanan</h3><p class="muted">Mendukung validasi input dan analisis pola tertentu.</p></div>
+<div class="card"><h3>Pengembangan software</h3><p class="muted">Membantu merancang parser, interpreter, dan bahasa khusus.</p></div>
+</div>
+
+<div class="section-head" style="margin-top:30px"><small>Studi kasus</small><h2>Bagaimana compiler memproses kode?</h2><p class="muted">Compiler memiliki beberapa tahap untuk mengubah kode sumber menjadi bentuk yang dapat diproses mesin.</p></div>
+<div class="card">
+<div class="diagram"><span>Source Code</span><b>→</b><span>Lexical Analysis</span><b>→</b><span>Parsing</span><b>→</b><span>Semantic Analysis</span><b>→</b><span>Output</span></div>
+<ol><li><strong>Source code:</strong> kode yang ditulis programmer.</li><li><strong>Analisis leksikal:</strong> mengelompokkan karakter menjadi token.</li><li><strong>Parsing:</strong> memeriksa susunan token berdasarkan grammar.</li><li><strong>Analisis semantik:</strong> memeriksa makna, tipe, dan deklarasi.</li><li><strong>Output:</strong> menghasilkan representasi lanjutan atau kode target.</li></ol>
+</div>
+
+<div class="section-head" style="margin-top:30px"><small>Coba sendiri</small><h2>Demo analisis ekspresi sederhana</h2><p class="muted">Ketik ekspresi aritmetika untuk melihat token yang dikenali dan pemeriksaan sintaks dasar.</p></div>
+<div class="card">
+<div class="controls"><input id="expression" value="3 + 4 * (2 - 1)" style="flex:1;min-width:210px" aria-label="Ekspresi aritmetika"><button class="button" id="parseExpression">Analisis ekspresi</button></div>
+<div class="output" id="expressionOutput">Hasil analisis akan muncul di sini.</div>
+<p class="muted">Demo edukasi sederhana, bukan parser compiler lengkap.</p>
+</div>
+
+<div class="section-head" style="margin-top:30px"><small>Ringkasan</small><h2>Memilih model yang tepat</h2></div>
+<div class="tablebox"><table><thead><tr><th>Kebutuhan</th><th>Model</th><th>Contoh</th></tr></thead><tbody>
+<tr><td>Pola sederhana tanpa penghitungan</td><td>Regular / Finite Automaton</td><td>Validasi format dan token</td></tr>
+<tr><td>Struktur bersarang</td><td>Context Free / PDA</td><td>Ekspresi aritmetika, sintaks program</td></tr>
+<tr><td>Syarat bergantung konteks</td><td>Context Sensitive / LBA</td><td>Bahasa aⁿbⁿcⁿ</td></tr>
+<tr><td>Komputasi umum</td><td>Unrestricted / Mesin Turing</td><td>Model komputasi umum</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Kesimpulan:</strong> teori bahasa formal dan automata membantu kita memahami bagaimana pola, struktur, dan aturan komputasi dikenali oleh sebuah mesin.</div>
+</section>
+
+<section id="penulis">
+<div class="section-head"><small>Informasi</small><h2>Tentang Penulis</h2><p class="muted">Silakan ganti informasi berikut dengan identitasmu sebelum mengumpulkan tugas.</p></div>
+<div class="card profile">
+<div class="avatar">ME</div>
+<div><h3>Nama Lengkap Kamu</h3><p class="muted">Mahasiswa · Program Studi Teknik Informatika</p><p><strong>NIM:</strong> Isi NIM kamu</p><p><strong>Kelas:</strong> Isi kelas kamu</p><p><strong>Mata kuliah:</strong> Teori Bahasa dan Automata</p><p><strong>Universitas:</strong> Isi nama universitas</p></div>
+</div>
+</section>
+</main>
+<footer><strong>Modul Teori Bahasa dan Automata</strong><br>Media pembelajaran interaktif · Silakan sesuaikan identitas sebelum dipublikasikan.</footer>
+
+<script>
+// Contoh pembentukan string CSG a^n b^n c^n
+document.getElementById('makeCSG').addEventListener('click',()=>{
+ const n=Number(document.getElementById('csgN').value);
+ document.getElementById('csgResult').textContent=`n = ${n}: ${'a'.repeat(n)}${'b'.repeat(n)}${'c'.repeat(n)}  (panjang ${3*n} simbol)`;
+});
+// Contoh derivasi CFG S -> aSb | ab
+document.getElementById('makeCFL').addEventListener('click',()=>{
+ const n=Number(document.getElementById('cflN').value);
+ let steps=['S'],s='S';
+ for(let i=1;i<n;i++){s='a'+s+'b';steps.push(s)}
+ s='a'+s.slice(1,-1)+'b';
+ // Bentuk akhir a^n b^n
+ const result='a'.repeat(n)+'b'.repeat(n);
+ document.getElementById('cflResult').textContent=`Derivasi: ${n===1?'S → ab':`S → ${'a'.repeat(n-1)}S${'b'.repeat(n-1)} → ${result}`}  |  Hasil: ${result}`;
+});
+// Pita ilustratif LBA
+let lbaPos=1;
+function drawLBA(){
+ const cells=['⊢','a','a','b','b','c','c','⊣'];
+ document.getElementById('lbaTape').innerHTML=cells.map((x,i)=>`<div class="cell ${i===lbaPos?'on':''}">${x}</div>`).join('');
+ document.getElementById('lbaInfo').textContent=`Kepala berada pada sel ${lbaPos}. Kepala tetap berada di antara penanda batas pita.`;
+ document.getElementById('lbaNext').disabled=lbaPos>=6;
+}
+document.getElementById('lbaNext').addEventListener('click',()=>{if(lbaPos<6)lbaPos++;drawLBA()});
+document.getElementById('lbaReset').addEventListener('click',()=>{lbaPos=1;drawLBA()});drawLBA();
+
+// PDA sederhana untuk bahasa a^n b^n
+let pdaState=null;
+function initPDA(){
+ const input=document.getElementById('pdaInput').value.trim();
+ pdaState={input,index:0,stack:['Z'],phase:'a',valid:/^a+b+$/.test(input),done:false,failed:false,log:'Siap memproses input.'};
+ showPDA();
+}
+function showPDA(){
+ const p=pdaState;
+ document.getElementById('pdaOutput').textContent=p.log+(p.done?(p.failed?' — DITOLAK':' — DITERIMA'):'');
+ document.getElementById('pdaStack').textContent=`Posisi input: ${p.index}/${p.input.length} · Stack: ${p.stack.join(' ')}`;
+ document.getElementById('pdaStep').disabled=p.done;
+}
+function stepPDA(){
+ const p=pdaState;if(!p||p.done)return;
+ if(!p.valid){p.failed=true;p.done=true;p.log='Format input tidak sesuai. Gunakan satu atau lebih a diikuti satu atau lebih b.';showPDA();return}
+ if(p.index>=p.input.length){p.done=true;p.failed=p.stack.length!==1;p.log=p.failed?'Stack belum kembali ke simbol dasar.':'Input habis dan stack kembali ke simbol dasar.';showPDA();return}
+ const ch=p.input[p.index];
+ if(ch==='a'&&p.phase==='a'){p.stack.push('A');p.log='Membaca a: push A ke stack.'}
+ else if(ch==='b'&&p.phase==='a'&&p.stack.length>1){p.phase='b';p.stack.pop();p.log='Membaca b pertama: pop A dari stack.'}
+ else if(ch==='b'&&p.phase==='b'&&p.stack.length>1){p.stack.pop();p.log='Membaca b: pop A dari stack.'}
+ else {p.failed=true;p.done=true;p.log='Transisi tidak tersedia: string tidak termasuk aⁿbⁿ.';showPDA();return}
+ p.index++;
+ if(p.index===p.input.length){p.done=true;p.failed=p.stack.length!==1;if(!p.failed)p.log+=' Semua pasangan cocok; input diterima.';else p.log+=' Jumlah a dan b tidak sama; input ditolak.'}
+ showPDA();
+}
+document.getElementById('pdaReset').addEventListener('click',initPDA);
+document.getElementById('pdaStep').addEventListener('click',stepPDA);
+document.getElementById('pdaRun').addEventListener('click',()=>{if(!pdaState)initPDA();let guard=0;while(!pdaState.done&&guard++<30)stepPDA()});
+initPDA();
+
+// Demo tokenisasi dan pemeriksaan ekspresi aritmetika sederhana
+document.getElementById('parseExpression').addEventListener('click',()=>{
+ const raw=document.getElementById('expression').value;
+ const tokens=raw.match(/\d+|[()+\-*/]|\S/g)||[];
+ const validChars=tokens.every(t=>/^\d+$/.test(t)||'()+-*/'.includes(t));
+ const balanced=(()=>{let n=0;for(const t of tokens){if(t==='(')n++;if(t===')'&&--n<0)return false;}return n===0})();
+ const sequenceOK=tokens.length>0&&tokens.every((t,i)=>{
+   const number=/^\d+$/.test(t),prev=tokens[i-1];
+   if(i===0)return number||t==='(';
+   if(number)return /^\d+$/.test(prev)===false&&prev!==')';
+   if(t==='(')return ['+','-','*','/','('].includes(prev);
+   if(t===')')return /^\d+$/.test(prev)||prev===')';
+   return ['+','-','*','/'].includes(t)&&(/^\d+$/.test(prev)||prev===')');
+ });
+ const ok=validChars&&balanced&&sequenceOK&&tokens.length>0&&(/^\d+$/.test(tokens[tokens.length-1])||tokens[tokens.length-1]===')');
+ document.getElementById('expressionOutput').textContent=`Token: ${tokens.join(' | ')}\nHasil: ${ok?'Struktur dasar ekspresi terlihat valid.':'Ekspresi tidak valid atau mengandung karakter yang tidak dikenali.'}`;
+});
+</script>
+</body>
+</html>
